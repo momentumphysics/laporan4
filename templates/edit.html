@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Edit Mahasiswa</title>
+        <style>
+            body {
+                font-family: "Segoe UI", sans-serif;
+                background-color: #f4f6f9;
+                padding: 40px;
+            }
+            .form-card {
+                max-width: 500px;
+                margin: 0 auto;
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            h2 {
+                color: #2c3e50;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input[type="text"],
+            input[type="number"] {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                box-sizing: border-box;
+            }
+            .btn {
+                padding: 10px 15px;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+                font-weight: bold;
+            }
+            .btn-success {
+                background-color: #2ecc71;
+            }
+            .btn-secondary {
+                background-color: #95a5a6;
+                margin-left: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="form-card">
+            <h2>Edit Data Mahasiswa</h2>
+            <form action="/edit/{{ mhs._id }}" method="POST">
+                <div class="form-group">
+                    <label>Nama Mahasiswa</label>
+                    <input
+                        type="text"
+                        name="nama"
+                        value="{{ mhs.nama }}"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label>NIM</label>
+                    <input
+                        type="text"
+                        name="nim"
+                        value="{{ mhs.nim }}"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <input
+                        type="number"
+                        name="semester"
+                        value="{{ mhs.semester }}"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <input
+                        type="text"
+                        name="jurusan"
+                        value="{{ mhs.jurusan }}"
+                        required
+                    />
+                </div>
+                <button type="submit" class="btn btn-success">
+                    Perbarui Data
+                </button>
+                <a href="/" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <title>CRUD Mahasiswa 040</title>
+        <style>
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #f4f6f9;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .container {
+                max-width: 1000px;
+                margin: 0 auto;
+                background: white;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            h2,
+            h3 {
+                color: #2c3e50;
+                border-bottom: 2px solid #ecf0f1;
+                padding-bottom: 10px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th,
+            td {
+                padding: 12px 15px;
+                text-align: left;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            th {
+                background-color: #34495e;
+                color: white;
+            }
+            tr:hover {
+                background-color: #f9f9f9;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input[type="text"],
+            input[type="number"] {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                box-sizing: border-box;
+            }
+            .btn {
+                padding: 10px 15px;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+                font-weight: bold;
+            }
+            .btn-primary {
+                background-color: #3498db;
+            }
+            .btn-danger {
+                background-color: #e74c3c;
+            }
+            .btn-warning {
+                background-color: #f1c40f;
+                color: #333;
+            }
+            .action-btns .btn {
+                padding: 5px 10px;
+                font-size: 14px;
+                margin-right: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Daftar Mahasiswa - Collection mahasiswa040</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Semester</th>
+                        <th>Jurusan (Field Tambahan)</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in mahasiswa %}
+                    <tr>
+                        <td>{{ mhs.nama }}</td>
+                        <td>{{ mhs.nim }}</td>
+                        <td>{{ mhs.semester }}</td>
+                        <td>{{ mhs.jurusan }}</td>
+                        <td class="action-btns">
+                            <a
+                                href="/edit/{{ mhs._id }}"
+                                class="btn btn-warning"
+                                >Edit</a
+                            >
+                            <a
+                                href="/hapus/{{ mhs._id }}"
+                                class="btn btn-danger"
+                                onclick="return confirm('Hapus data ini?');"
+                                >Hapus</a
+                            >
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <br /><br />
+            <h3>Tambah Data Mahasiswa</h3>
+            <form action="/tambah" method="POST">
+                <div class="form-group">
+                    <label>Nama Mahasiswa</label>
+                    <input type="text" name="nama" required />
+                </div>
+                <div class="form-group">
+                    <label>NIM</label>
+                    <input type="text" name="nim" required />
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <input type="number" name="semester" required />
+                </div>
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <input type="text" name="jurusan" required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Simpan Data
+                </button>
+            </form>
+        </div>
+    </body>
+</html>
